@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pizza Calculator</title>
+  <meta name="description" content="Pizza Calculator — a fractions game, playable in the browser via the Ruffle Flash emulator." />
+  <style>
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: #15151a; color: #e8e8ea;
+      font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    header { text-align: center; padding: 20px 14px 6px; }
+    header h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: .2px; }
+    header p { margin: 6px 0 0; font-size: 13px; color: #9a9aa2; }
+    #stage-wrap { display: flex; justify-content: center; padding: 18px 14px; }
+    #stage {
+      width: 900px; max-width: 100%;
+      aspect-ratio: 900 / 600;
+      background: #000;
+      border-radius: 6px; overflow: hidden;
+      box-shadow: 0 8px 36px rgba(0,0,0,0.55);
+    }
+    #stage > * { width: 100% !important; height: 100% !important; }
+    footer { text-align: center; font-size: 12px; color: #70707a; padding: 4px 14px 30px; }
+    footer a { color: #8a9bdc; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍕 Pizza Calculator</h1>
+    <p>A fractions game — runs in your browser, no plugins needed.</p>
+  </header>
+
+  <div id="stage-wrap"><div id="stage"></div></div>
+
+  <footer>
+    Click the stage to begin · sound starts after you click.
+    Flash content emulated by <a href="https://ruffle.rs" target="_blank" rel="noopener">Ruffle</a>.
+  </footer>
+
+  <!-- Ruffle pinned to a verified build for reproducibility. -->
+  <script src="https://unpkg.com/@ruffle-rs/ruffle@0.9.0-nightly.2026.12.3"></script>
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.RufflePlayer.config = {
+      autoplay: "on",
+      unmuteOverlay: "visible",
+      scale: "showAll",
+      letterbox: "on",
+      wmode: "window",
+      contextMenu: "off",
+      logLevel: "error"
+    };
+    window.addEventListener("load", function () {
+      var ruffle = window.RufflePlayer.newest();
+      var player = ruffle.createPlayer();
+      document.getElementById("stage").appendChild(player);
+      player.load("pizza-calculator-game.swf");
+    });
+  </script>
+</body>
+</html>

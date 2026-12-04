@@ -1,0 +1,1 @@
+﻿package  { 	public class customer { 		// ------- Constructor ------- 		public function customer() { 			answer = 0;		} 		// ------- Properties ------- 		public var answer:Number;		// ------- Methods ------- 		public function get_answer():Number { 			return answer;		}		public function set_answer(n:Number):void {			if(n >= 0) answer = n;		}	}}
